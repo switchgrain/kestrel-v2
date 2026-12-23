@@ -1,0 +1,23 @@
+version: '3'
+tasks:
+  setup:
+    desc: Prepare pinned build tools
+    cmds: ['pwsh -NoProfile -File dev.ps1 setup']
+  build:
+    desc: Build the desktop host
+    cmds: ['pwsh -NoProfile -File dev.ps1 build']
+  check:
+    desc: Generate assets and check Odin with warnings as errors
+    cmds: ['pwsh -NoProfile -File dev.ps1 check']
+  test:
+    desc: Run unit tests and headless launches
+    cmds: ['pwsh -NoProfile -File dev.ps1 test']
+  smoke:
+    desc: Launch on Direct3D 12 and Vulkan
+    cmds: ['pwsh -NoProfile -File dev.ps1 smoke']
+  run:
+    desc: Launch Kestrel
+    cmds: ['pwsh -NoProfile -File dev.ps1 run {{.CLI_ARGS}}']
+  release:
+    desc: Build optimized with symbols
+    cmds: ['pwsh -NoProfile -File dev.ps1 release']
