@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.lib binary
+*.dll binary
+*.ttf binary
+*.ico binary
+*.png binary
+libs/** linguist-vendored=true
+assets/** linguist-vendored=true

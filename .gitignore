@@ -1,0 +1,14 @@
+/build/
+/src/ui/design_generated.odin
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+.task/
+*.pdb
+*.obj
+*.res
+*.exe
+*.log
+imgui.ini
+/.tools/
