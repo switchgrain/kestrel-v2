@@ -1,0 +1,16 @@
+sdl3 https://github.com/libsdl-org/SDL.git 829a65d769d935c4852f8159e964312c0957260a
+# Release 3.4.18. libs/sdl3 holds the Windows x64 DLL, upstream zlib licence and build recipe; Odin supplies bindings.
+# Source archive SDL3-3.4.18.zip SHA-256: 9cd42377704398796071b8597cd7e21da254a43bad98c4199739647adc13fa6f
+# Local change: native_handles.h adds Kestrel_GetD3D12Handles inside the D3D12 backend for GPU timestamps.
+imgui https://gitlab.com/L-4/odin-imgui.git 0e604b46831b071a63bac7719fa1efefc86e08ee
+# At 0e604b4 (2026-11-08): Dear ImGui v1.93.0-docking, dear_bindings v0.27; ImPlot v1.1 compiled in.
+# Local changes, each marked KESTREL in the code:
+# - gen_odin.py lays out C bit fields as MSVC does; imgui.odin and imgui_internal.odin regenerated with it
+# - build.py: only the sdl3 and sdlgpu3 backends; SDL3's headers from Odin's vendor:sdl3; vcvarsall.bat from the
+#   VCVARSALL environment variable; ImPlot and kestrel/kestrel_implot.cpp compiled into the library
+# - kestrel/ (ImPlot's C face) and implot/ (its Odin binding) are Kestrel's own
+# - imgui_impl_sdlgpu3.odin indented with tabs, for -vet-tabs
+# - removed: the other backends' bindings, examples/ and imgui_js.odin; upstream's prebuilt binaries never vendored
+# - LICENSE-dear-imgui.txt, LICENSE-implot.txt and LICENSE-freetype.txt: the licences of what build.py compiles in,
+#   copied from the pinned sources for `task release`. FreeType is taken under its FreeType Licence (docs/FTL.TXT),
+#   not the GPL.

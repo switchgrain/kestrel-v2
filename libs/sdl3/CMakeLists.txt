@@ -1,0 +1,11 @@
+cmake_minimum_required(VERSION 3.30)
+project(kestrel_sdl LANGUAGES C CXX)
+
+set(SDL_SHARED ON CACHE BOOL "" FORCE)
+set(SDL_STATIC OFF CACHE BOOL "" FORCE)
+set(SDL_TEST_LIBRARY OFF CACHE BOOL "" FORCE)
+set(SDL_TESTS OFF CACHE BOOL "" FORCE)
+set(SDL_EXAMPLES OFF CACHE BOOL "" FORCE)
+add_subdirectory("${SDL_SOURCE}" sdl)
+target_compile_options(SDL3-shared PRIVATE /Brepro)
+target_link_options(SDL3-shared PRIVATE /Brepro /INCREMENTAL:NO)
